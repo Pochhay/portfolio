@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #040507;
+  --color-chrome-silver: #dbe4e2;
+  --color-irid-emerald: #38ef7d;
+  --color-irid-brass: #c9d65b;
+  --color-irid-violet: #a678d4;
+  --color-irid-cyan: #36d1c4;
+  --color-shimmer-aqua: #6ef3ff;
+  --color-shimmer-orchid: #f472d0;
+  --color-shimmer-amber: #fbbf24;
+  --color-shimmer-lavender: #818cf8;
+  --color-shimmer-seafoam: #6ee7b7;
+}
+
+@layer base {
+  html {
+    background-color: #040507;
+    color: #e7eceb;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #040507;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom obsidian scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #040507;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(56, 239, 125, 0.32), rgba(166, 120, 212, 0.32), rgba(201, 214, 91, 0.25));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(56, 239, 125, 0.58), rgba(166, 120, 212, 0.58), rgba(201, 214, 91, 0.45));
+}
+
+/* Hide OS cursor on fine pointers when Shimmer WebGL cursor is active */
+@media (pointer: fine) {
+  body.shimmer-cursor-active,
+  body.shimmer-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* Real live optical refraction lens for the Liquid Glass cursor (Chromium SVG filter + blur fallback) */
+.liquid-glass-lens {
+  backdrop-filter: blur(0.8px) saturate(130%);
+  -webkit-backdrop-filter: blur(0.8px) saturate(130%);
+  backdrop-filter: url(#liquid-glass-refract) saturate(130%) brightness(1.06);
+}
+
+/* Fallback liquid-chrome metallic background when WebGL is disabled/unavailable */
+.liquid-metal-fallback {
+  background:
+    radial-gradient(ellipse 60% 45% at 18% 12%, rgba(255, 255, 255, 0.16), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 72% 28%, rgba(56, 239, 125, 0.16), transparent 62%),
+    radial-gradient(ellipse 48% 42% at 28% 74%, rgba(166, 120, 212, 0.16), transparent 64%),
+    radial-gradient(ellipse 50% 35% at 84% 78%, rgba(201, 214, 91, 0.12), transparent 62%),
+    linear-gradient(135deg, #040507 0%, #090c11 45%, #050608 100%);
+}
+
+/* Liquid chrome metallic text treatment */
+.text-liquid-chrome {
+  background: linear-gradient(
+    115deg,
+    #f6faf9 0%,
+    #cbd6d4 22%,
+    #5ef29a 42%,
+    #e2e896 58%,
+    #c094ec 78%,
+    #f0f7f5 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: chromeShift 9s ease-in-out infinite;
+}
+
+@keyframes chromeShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Shimmer prismatic text accent (Reference 2 palette) */
+.text-shimmer-prism {
+  background: linear-gradient(
+    90deg,
+    #6ef3ff 0%,
+    #f472d0 32%,
+    #fbbf24 60%,
+    #818cf8 82%,
+    #6ee7b7 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerFlow 7s linear infinite;
+}
+
+@keyframes shimmerFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* Frosted obsidian liquid-metal card with mouse-tracked iridescent border & sheen */
+.metal-card {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(18, 22, 27, 0.80) 0%,
+    rgba(8, 10, 14, 0.86) 55%,
+    rgba(5, 7, 10, 0.90) 100%
+  );
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 24px 60px -28px rgba(0, 0, 0, 0.85);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.metal-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    380px circle at var(--mx) var(--my),
+    rgba(245, 255, 252, 0.55) 0%,
+    rgba(56, 239, 125, 0.42) 22%,
+    rgba(201, 214, 91, 0.30) 40%,
+    rgba(166, 120, 212, 0.38) 60%,
+    transparent 78%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.metal-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    460px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.065),
+    rgba(56, 239, 125, 0.04) 28%,
+    rgba(166, 120, 212, 0.04) 52%,
+    transparent 72%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.metal-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 28px 70px -24px rgba(0, 0, 0, 0.92),
+    0 0 40px -20px rgba(56, 239, 125, 0.28);
+}
+
+.metal-card:hover::before,
+.metal-card:hover::after {
+  opacity: 1;
+}
+
+/* Liquid chrome horizontal hairline divider */
+.chrome-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 15%,
+    rgba(56, 239, 125, 0.35) 38%,
+    rgba(201, 214, 91, 0.28) 54%,
+    rgba(166, 120, 212, 0.36) 72%,
+    rgba(255, 255, 255, 0.10) 88%,
+    transparent 100%
+  );
+}
+
+/* Liquid sheen button */
+.btn-chrome-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #f3faf7 0%, #c8dbd6 32%, #a7f3c8 62%, #d8c2f3 100%);
+  color: #05070a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 32px -10px rgba(56, 239, 125, 0.36);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.btn-chrome-primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 18px 40px -10px rgba(56, 239, 125, 0.48),
+    0 0 24px -6px rgba(166, 120, 212, 0.45);
+}
+
+/* Fallback subtle CSS orb if WebGL unavailable on sculpture */
+.sculpture-fallback {
+  background:
+    radial-gradient(circle at 26% 20%, rgba(255, 255, 255, 0.95) 0%, rgba(200, 220, 210, 0.4) 18%, transparent 45%),
+    radial-gradient(circle at 70% 35%, rgba(56, 239, 125, 0.65) 0%, transparent 46%),
+    radial-gradient(circle at 32% 68%, rgba(166, 120, 212, 0.68) 0%, transparent 50%),
+    radial-gradient(circle at 74% 76%, rgba(201, 214, 91, 0.55) 0%, transparent 48%),
+    linear-gradient(150deg, #1b2220 0%, #07090d 58%, #101614 100%);
+  border-radius: 44% 56% 52% 48% / 58% 42% 58% 42%;
+  filter: drop-shadow(0 0 60px rgba(56, 239, 125, 0.18));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-liquid-chrome,
+  .text-shimmer-prism {
+    animation: none;
+  }
+}
